@@ -73,7 +73,7 @@ async function messageHandler(message) {
         return
     }
 
-    if (message.channelId == '959416923878195202' && message.author.username != 'WordChain-bot') {
+    if (message.channelId == process.env.CHANNEL_ID && message.author.username != 'WordChain-bot') {
         let word = message.content.toLowerCase()
         const wordVal = await wordSearch(word, wordListPath) 
         if (word.length <= 2) {   // should be checked earlier??
@@ -107,5 +107,4 @@ client.on('ready', async () => {
     console.log(`Logged in as ${client.user.tag}!`);
 }); 
 client.on('messageCreate', messageHandler) 
-console.log(DB_JS)
 client.login(process.env.DISCORD_TOKEN)
